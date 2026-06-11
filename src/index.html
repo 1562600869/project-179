@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>表单输入框状态样式约定</title>
+  <link rel="stylesheet" href="./form-input.css" />
+  <style>
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: #f9fafb;
+      color: #101828;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 { font-size: 22px; margin-bottom: 8px; }
+    h2 { font-size: 16px; margin-top: 32px; color: #344054; }
+    p  { color: #475467; font-size: 14px; line-height: 1.6; }
+    .demo-group { margin: 20px 0; }
+    .demo-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #344054;
+      margin-bottom: 6px;
+    }
+    code {
+      background: #f2f4f7;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    pre {
+      background: #101828;
+      color: #e9e9eb;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    pre .c { color: #6ce9a6; }
+    pre .k { color: #ffb86b; }
+    pre .v { color: #8ab4f8; }
+    .error-msg {
+      display: block;
+      color: #f04438;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>表单输入框 · 四态样式约定</h1>
+  <p>约定了 <code>hover</code>、<code>focus</code>、<code>disabled</code>、<code>error</code> 四种状态下的边框、阴影与过渡效果。所有参数通过 CSS 变量集中管理，便于主题扩展。</p>
+
+  <!-- ====== 实时演示 ====== -->
+  <h2>0. 默认状态</h2>
+  <div class="demo-group">
+    <label for="d0">默认输入框</label>
+    <input id="d0" class="form-input" type="text" placeholder="未交互时的外观" />
+  </div>
+
+  <h2>1. hover 状态</h2>
+  <div class="demo-group">
+    <label for="d1">鼠标悬停查看效果</label>
+    <input id="d1" class="form-input" type="text" placeholder="边框加深 + 轻微阴影" />
+  </div>
+
+  <h2>2. focus 状态</h2>
+  <div class="demo-group">
+    <label for="d2">点击或 Tab 聚焦</label>
+    <input id="d2" class="form-input" type="text" placeholder="蓝色边框 + 光晕" />
+  </div>
+
+  <h2>3. disabled 状态</h2>
+  <div class="demo-group">
+    <label for="d3">禁用输入框</label>
+    <input id="d3" class="form-input" type="text" value="不可编辑" disabled />
+  </div>
+
+  <h2>4. error 状态</h2>
+  <div class="demo-group">
+    <label for="d4">校验失败</label>
+    <input id="d4" class="form-input is-error" type="text" value="格式错误" />
+    <span class="error-msg">请输入有效的内容</span>
+  </div>
+
+  <!-- ====== 样式约定文档 ====== -->
+  <h2>样式约定（代码块）</h2>
+
+  <h3>CSS 变量（Design Token）</h3>
+<pre><span class="k">:root</span> {
+  <span class="c">/* 边框颜色 */</span>
+  <span class="k">--input-border</span>:        <span class="v">#d0d5dd</span>;
+  <span class="k">--input-border-hover</span>:  <span class="v">#98a2b3</span>;
+  <span class="k">--input-border-focus</span>:  <span class="v">#2e90fa</span>;
+  <span class="k">--input-border-error</span>:  <span class="v">#f04438</span>;
+
+  <span class="c">/* 阴影 */</span>
+  <span class="k">--input-shadow-hover</span>:  <span class="v">0 0 0 3px rgba(46,144,250,0.12)</span>;
+  <span class="k">--input-shadow-focus</span>:  <span class="v">0 0 0 4px rgba(46,144,250,0.24)</span>;
+  <span class="k">--input-shadow-error</span>:  <span class="v">0 0 0 4px rgba(240,68,56,0.18)</span>;
+
+  <span class="c">/* 过渡：统一 180ms ease */</span>
+  <span class="k">--input-transition</span>:    <span class="v">border-color 180ms ease,
+                          box-shadow 180ms ease,
+                          background-color 180ms ease</span>;
+}</pre>
+
+  <h3>hover — 鼠标悬停</h3>
+<pre><span class="k">.form-input:hover:not(:disabled):not(.is-error)</span> {
+  <span class="k">border-color</span>: <span class="v">var(--input-border-hover)</span>;   <span class="c">/* #98a2b3 */</span>
+  <span class="k">box-shadow</span>:   <span class="v">var(--input-shadow-hover)</span>;   <span class="c">/* 3px 蓝色光晕 */</span>
+  <span class="c">/* transition 已在基础类中声明，自动生效 */</span>
+}</pre>
+
+  <h3>focus — 获得焦点</h3>
+<pre><span class="k">.form-input:focus,
+.form-input:focus-visible</span> {
+  <span class="k">border-color</span>: <span class="v">var(--input-border-focus)</span>;  <span class="c">/* #2e90fa */</span>
+  <span class="k">box-shadow</span>:   <span class="v">var(--input-shadow-focus)</span>;  <span class="c">/* 4px 蓝色光晕 */</span>
+}</pre>
+
+  <h3>disabled — 禁用</h3>
+<pre><span class="k">.form-input:disabled,
+.form-input[aria-disabled="true"]</span> {
+  <span class="k">background-color</span>: <span class="v">var(--input-bg-disabled)</span>;  <span class="c">/* #f2f4f7 */</span>
+  <span class="k">border-color</span>:     <span class="v">var(--input-border)</span>;
+  <span class="k">color</span>:            <span class="v">var(--input-text-disabled)</span>;
+  <span class="k">box-shadow</span>:       <span class="v">none</span>;
+  <span class="k">cursor</span>:           <span class="v">not-allowed</span>;
+  <span class="k">opacity</span>:          <span class="v">0.7</span>;
+  <span class="c">/* 禁用态不参与过渡动画，避免状态切换延迟 */</span>
+}</pre>
+
+  <h3>error — 校验失败</h3>
+<pre><span class="k">.form-input.is-error</span> {
+  <span class="k">border-color</span>: <span class="v">var(--input-border-error)</span>;  <span class="c">/* #f04438 */</span>
+  <span class="k">box-shadow</span>:   <span class="v">var(--input-shadow-error)</span>;  <span class="c">/* 4px 红色光晕 */</span>
+}
+
+<span class="c">/* error 优先级高于 focus，避免红色被蓝色覆盖 */</span>
+<span class="k">.form-input.is-error:focus</span> {
+  <span class="k">border-color</span>: <span class="v">var(--input-border-error)</span>;
+  <span class="k">box-shadow</span>:   <span class="v">var(--input-shadow-error)</span>;
+}</pre>
+
+  <h2>状态优先级</h2>
+  <p><code>error</code> &gt; <code>disabled</code> &gt; <code>focus</code> &gt; <code>hover</code> &gt; <code>default</code>。
+  高优先级状态的视觉始终覆盖低优先级，确保用户在校验失败时不会因 hover/focus 而丢失错误提示。</p>
+
+</body>
+</html>

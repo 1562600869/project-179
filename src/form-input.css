@@ -1,0 +1,88 @@
+/* =========================================================
+ * Form Input 状态样式约定 (CSS Convention)
+ * 适用于 <input> / <textarea> / <select> 等表单控件
+ * 包含四种交互状态：hover / focus / disabled / error
+ * ========================================================= */
+
+/* ----- 0. 设计 Token ----- */
+:root {
+  /* 颜色 */
+  --input-border:        #d0d5dd;   /* 默认边框 */
+  --input-border-hover:  #98a2b3;   /* hover 加深 */
+  --input-border-focus:  #2e90fa;   /* focus 主色 */
+  --input-border-error:  #f04438;   /* error 警示红 */
+  --input-bg-disabled:   #f2f4f7;   /* disabled 背景 */
+  --input-text-disabled: #98a2b3;   /* disabled 文字 */
+
+  /* 阴影 */
+  --input-shadow-hover:  0 0 0 3px rgba(46, 144, 250, 0.12);
+  --input-shadow-focus:  0 0 0 4px rgba(46, 144, 250, 0.24);
+  --input-shadow-error:  0 0 0 4px rgba(240, 68, 56, 0.18);
+
+  /* 过渡 */
+  --input-transition:    border-color 180ms ease,
+                         box-shadow  180ms ease,
+                         background-color 180ms ease;
+}
+
+/* ----- 1. 基础样式（default） ----- */
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #101828;
+  background-color: #fff;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  outline: none;                 /* 移除浏览器默认 outline */
+  transition: var(--input-transition);
+}
+
+/* ----- 2. hover 状态 -----
+ * 触发：鼠标悬停
+ * 视觉：边框加深 + 轻微阴影，提示可交互
+ */
+.form-input:hover:not(:disabled):not(.is-error) {
+  border-color: var(--input-border-hover);
+  box-shadow: var(--input-shadow-hover);
+}
+
+/* ----- 3. focus 状态 -----
+ * 触发：键盘 Tab 或鼠标点击获得焦点
+ * 视觉：主色边框 + 明显光晕，满足无障碍对比度
+ */
+.form-input:focus,
+.form-input:focus-visible {
+  border-color: var(--input-border-focus);
+  box-shadow: var(--input-shadow-focus);
+}
+
+/* ----- 4. disabled 状态 -----
+ * 触发：disabled 属性 / aria-disabled="true"
+ * 视觉：灰底、灰字、去除阴影、禁止光标
+ */
+.form-input:disabled,
+.form-input[aria-disabled="true"] {
+  background-color: var(--input-bg-disabled);
+  border-color: var(--input-border);
+  color: var(--input-text-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ----- 5. error 状态 -----
+ * 触发：.is-error 类（由校验逻辑添加）
+ * 视觉：红色边框 + 红色光晕，优先级高于 hover/focus
+ */
+.form-input.is-error {
+  border-color: var(--input-border-error);
+  box-shadow: var(--input-shadow-error);
+}
+
+/* error + focus 同时出现时，保持 error 视觉主导 */
+.form-input.is-error:focus {
+  border-color: var(--input-border-error);
+  box-shadow: var(--input-shadow-error);
+}
