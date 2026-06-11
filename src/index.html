@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Input States - CSS Style Convention</title>
+  <link rel="stylesheet" href="input-states.css">
+  <style>
+    /* ---- Document Layout Styles (not part of the convention) ---- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1f2937;
+      background: #f3f4f6;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      padding: 48px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 40px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    h2:first-of-type { margin-top: 0; }
+
+    .section { margin-bottom: 36px; }
+
+    .demo-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      margin-top: 16px;
+    }
+
+    .demo-preview {
+      flex: 0 0 300px;
+    }
+
+    .demo-preview label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .demo-code {
+      flex: 1;
+      min-width: 0;
+    }
+
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    code { font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace; }
+
+    .token-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .token-table th,
+    .token-table td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .token-table th {
+      background: #f9fafb;
+      font-weight: 600;
+      font-size: 13px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .color-chip {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 8px;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .note {
+      background: #eff6ff;
+      border-left: 3px solid #3b82f6;
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+      color: #1e40af;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .demo-row { flex-direction: column; }
+      .demo-preview { flex: none; width: 100%; }
+      .container { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ================================================================== -->
+  <!-- Title -->
+  <!-- ================================================================== -->
+  <h1>Form Input CSS Style Convention</h1>
+  <p class="subtitle">
+    Defines border color, box-shadow, and transition rules for the four interactive
+    states of form input fields: <strong>Hover</strong>, <strong>Focus</strong>,
+    <strong>Disabled</strong>, and <strong>Error</strong>.
+  </p>
+
+  <!-- ================================================================== -->
+  <!-- Design Tokens -->
+  <!-- ================================================================== -->
+  <div class="section">
+    <h2>Design Tokens</h2>
+    <table class="token-table">
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Value</th>
+          <th>Usage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>--input-border-default</code></td>
+          <td><span class="color-chip" style="background:#d1d5db"></span><code>#d1d5db</code></td>
+          <td>Default border</td>
+        </tr>
+        <tr>
+          <td><code>--input-border-hover</code></td>
+          <td><span class="color-chip" style="background:#9ca3af"></span><code>#9ca3af</code></td>
+          <td>Hover border</td>
+        </tr>
+        <tr>
+          <td><code>--input-border-focus</code></td>
+          <td><span class="color-chip" style="background:#3b82f6"></span><code>#3b82f6</code></td>
+          <td>Focus border</td>
+        </tr>
+        <tr>
+          <td><code>--input-border-disabled</code></td>
+          <td><span class="color-chip" style="background:#e5e7eb"></span><code>#e5e7eb</code></td>
+          <td>Disabled border</td>
+        </tr>
+        <tr>
+          <td><code>--input-border-error</code></td>
+          <td><span class="color-chip" style="background:#ef4444"></span><code>#ef4444</code></td>
+          <td>Error border</td>
+        </tr>
+        <tr>
+          <td><code>--input-shadow-focus</code></td>
+          <td><code>rgba(59,130,246,0.25)</code></td>
+          <td>Focus ring shadow</td>
+        </tr>
+        <tr>
+          <td><code>--input-shadow-error</code></td>
+          <td><code>rgba(239,68,68,0.25)</code></td>
+          <td>Error ring shadow</td>
+        </tr>
+        <tr>
+          <td><code>--input-transition</code></td>
+          <td><code>border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease</code></td>
+          <td>All state transitions</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- 1. Default State -->
+  <!-- ================================================================== -->
+  <div class="section">
+    <h2>1. Default State</h2>
+    <div class="demo-row">
+      <div class="demo-preview">
+        <label for="demo-default">Live Preview</label>
+        <input id="demo-default" class="form-input" type="text" placeholder="Default state...">
+      </div>
+      <div class="demo-code">
+<pre><code><span style="color:#7dd3fc">.form-input</span> {
+  <span style="color:#94a3b8">border:</span>      1px solid <span style="color:#fbbf24">#d1d5db</span>;
+  <span style="color:#94a3b8">box-shadow:</span>  none;
+  <span style="color:#94a3b8">transition:</span>  border-color <span style="color:#c084fc">0.2s</span> ease,
+               box-shadow <span style="color:#c084fc">0.2s</span> ease,
+               background-color <span style="color:#c084fc">0.2s</span> ease;
+  <span style="color:#94a3b8">outline:</span>     none;
+  <span style="color:#94a3b8">border-radius:</span> 6px;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- 2. Hover State -->
+  <!-- ================================================================== -->
+  <div class="section">
+    <h2>2. Hover State</h2>
+    <div class="demo-row">
+      <div class="demo-preview">
+        <label for="demo-hover">Live Preview (hover over input)</label>
+        <input id="demo-hover" class="form-input" type="text" placeholder="Hover over me...">
+      </div>
+      <div class="demo-code">
+<pre><code><span style="color:#7dd3fc">.form-input:hover:not(:disabled):not(.form-input--error)</span> {
+  <span style="color:#94a3b8">border-color:</span> <span style="color:#fbbf24">#9ca3af</span>;
+  <span style="color:#6b7280">/* box-shadow: unchanged (none) */</span>
+  <span style="color:#6b7280">/* transition: border-color 0.2s ease */</span>
+}</code></pre>
+      </div>
+    </div>
+    <div class="note">
+      Hover does not apply when the input is <code>:disabled</code> or has the
+      <code>.form-input--error</code> modifier, preventing conflicting visual feedback.
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- 3. Focus State -->
+  <!-- ================================================================== -->
+  <div class="section">
+    <h2>3. Focus State</h2>
+    <div class="demo-row">
+      <div class="demo-preview">
+        <label for="demo-focus">Live Preview (click or tab into input)</label>
+        <input id="demo-focus" class="form-input" type="text" placeholder="Click to focus...">
+      </div>
+      <div class="demo-code">
+<pre><code><span style="color:#7dd3fc">.form-input:focus:not(.form-input--error)</span> {
+  <span style="color:#94a3b8">border-color:</span> <span style="color:#fbbf24">#3b82f6</span>;
+  <span style="color:#94a3b8">box-shadow:</span>   0 0 0 3px <span style="color:#fbbf24">rgba(59, 130, 246, 0.25)</span>;
+  <span style="color:#6b7280">/* transition: border-color 0.2s ease,
+                box-shadow 0.2s ease */</span>
+}</code></pre>
+      </div>
+    </div>
+    <div class="note">
+      The 3px spread <code>box-shadow</code> ring provides a clear focus indicator that meets
+      WCAG 2.1 focus-visible requirements without using <code>outline</code>.
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- 4. Disabled State -->
+  <!-- ================================================================== -->
+  <div class="section">
+    <h2>4. Disabled State</h2>
+    <div class="demo-row">
+      <div class="demo-preview">
+        <label for="demo-disabled">Live Preview</label>
+        <input id="demo-disabled" class="form-input" type="text" placeholder="Cannot edit..." disabled>
+      </div>
+      <div class="demo-code">
+<pre><code><span style="color:#7dd3fc">.form-input:disabled</span> {
+  <span style="color:#94a3b8">border-color:</span>     <span style="color:#fbbf24">#e5e7eb</span>;
+  <span style="color:#94a3b8">background-color:</span> <span style="color:#fbbf24">#f9fafb</span>;
+  <span style="color:#94a3b8">color:</span>            <span style="color:#fbbf24">#9ca3af</span>;
+  <span style="color:#94a3b8">cursor:</span>           not-allowed;
+  <span style="color:#94a3b8">opacity:</span>          0.7;
+  <span style="color:#6b7280">/* box-shadow: none */</span>
+  <span style="color:#6b7280">/* transition: background-color 0.2s ease */</span>
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- 5. Error State -->
+  <!-- ================================================================== -->
+  <div class="section">
+    <h2>5. Error State</h2>
+    <div class="demo-row">
+      <div class="demo-preview">
+        <label for="demo-error">Live Preview (click to see focus + error)</label>
+        <input id="demo-error" class="form-input form-input--error" type="text" value="invalid@">
+        <p class="form-error-message">Please enter a valid email address.</p>
+      </div>
+      <div class="demo-code">
+<pre><code><span style="color:#7dd3fc">.form-input--error</span> {
+  <span style="color:#94a3b8">border-color:</span> <span style="color:#fbbf24">#ef4444</span>;
+  <span style="color:#6b7280">/* transition: border-color 0.2s ease */</span>
+}
+
+<span style="color:#7dd3fc">.form-input--error:focus</span> {
+  <span style="color:#94a3b8">border-color:</span> <span style="color:#fbbf24">#ef4444</span>;
+  <span style="color:#94a3b8">box-shadow:</span>   0 0 0 3px <span style="color:#fbbf24">rgba(239, 68, 68, 0.25)</span>;
+  <span style="color:#6b7280">/* transition: border-color 0.2s ease,
+                box-shadow 0.2s ease */</span>
+}</code></pre>
+      </div>
+    </div>
+    <div class="note">
+      Error state uses a dedicated modifier class <code>.form-input--error</code> rather than
+      a pseudo-class, so it can be toggled via JavaScript validation logic. When focused, the
+      ring color changes from blue to red.
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- Transition Summary -->
+  <!-- ================================================================== -->
+  <div class="section">
+    <h2>Transition Summary</h2>
+    <table class="token-table">
+      <thead>
+        <tr>
+          <th>State</th>
+          <th>Border Color</th>
+          <th>Box Shadow</th>
+          <th>Transition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Default</td>
+          <td><span class="color-chip" style="background:#d1d5db"></span><code>#d1d5db</code></td>
+          <td>none</td>
+          <td><code>all 0.2s ease</code></td>
+        </tr>
+        <tr>
+          <td>Hover</td>
+          <td><span class="color-chip" style="background:#9ca3af"></span><code>#9ca3af</code></td>
+          <td>none</td>
+          <td><code>border-color 0.2s ease</code></td>
+        </tr>
+        <tr>
+          <td>Focus</td>
+          <td><span class="color-chip" style="background:#3b82f6"></span><code>#3b82f6</code></td>
+          <td><code>0 0 0 3px rgba(59,130,246,0.25)</code></td>
+          <td><code>border-color, box-shadow 0.2s ease</code></td>
+        </tr>
+        <tr>
+          <td>Disabled</td>
+          <td><span class="color-chip" style="background:#e5e7eb"></span><code>#e5e7eb</code></td>
+          <td>none</td>
+          <td><code>background-color 0.2s ease</code></td>
+        </tr>
+        <tr>
+          <td>Error</td>
+          <td><span class="color-chip" style="background:#ef4444"></span><code>#ef4444</code></td>
+          <td><code>0 0 0 3px rgba(239,68,68,0.25)</code> (on focus)</td>
+          <td><code>border-color, box-shadow 0.2s ease</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- Usage Example -->
+  <!-- ================================================================== -->
+  <div class="section">
+    <h2>HTML Usage</h2>
+<pre><code><span style="color:#6b7280">&lt;!-- Default --&gt;</span>
+&lt;<span style="color:#7dd3fc">input</span> <span style="color:#94a3b8">class=</span><span style="color:#a5f3fc">"form-input"</span> <span style="color:#94a3b8">type=</span><span style="color:#a5f3fc">"text"</span> <span style="color:#94a3b8">placeholder=</span><span style="color:#a5f3fc">"Enter text..."</span>&gt;
+
+<span style="color:#6b7280">&lt;!-- Disabled --&gt;</span>
+&lt;<span style="color:#7dd3fc">input</span> <span style="color:#94a3b8">class=</span><span style="color:#a5f3fc">"form-input"</span> <span style="color:#94a3b8">type=</span><span style="color:#a5f3fc">"text"</span> <span style="color:#94a3b8">disabled</span>&gt;
+
+<span style="color:#6b7280">&lt;!-- Error --&gt;</span>
+&lt;<span style="color:#7dd3fc">input</span> <span style="color:#94a3b8">class=</span><span style="color:#a5f3fc">"form-input form-input--error"</span> <span style="color:#94a3b8">type=</span><span style="color:#a5f3fc">"text"</span>&gt;
+&lt;<span style="color:#7dd3fc">p</span> <span style="color:#94a3b8">class=</span><span style="color:#a5f3fc">"form-error-message"</span>&gt;Error message&lt;/<span style="color:#7dd3fc">p</span>&gt;</code></pre>
+  </div>
+
+</div>
+</body>
+</html>

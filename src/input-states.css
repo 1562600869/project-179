@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Form Input States - CSS Style Convention
+   ==========================================================================
+   This stylesheet defines the visual conventions for form input fields
+   across four interactive states: default, focus, hover, disabled, and error.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties (Design Tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Border Colors */
+  --input-border-default:  #d1d5db;  /* Gray-300  */
+  --input-border-hover:    #9ca3af;  /* Gray-400  */
+  --input-border-focus:    #3b82f6;  /* Blue-500  */
+  --input-border-disabled: #e5e7eb;  /* Gray-200  */
+  --input-border-error:    #ef4444;  /* Red-500   */
+
+  /* Background Colors */
+  --input-bg-default:      #ffffff;
+  --input-bg-disabled:     #f9fafb;  /* Gray-50   */
+
+  /* Shadow Colors */
+  --input-shadow-focus:    rgba(59, 130, 246, 0.25);  /* Blue with opacity */
+  --input-shadow-error:    rgba(239, 68, 68, 0.25);   /* Red with opacity  */
+
+  /* Text Colors */
+  --input-text-default:    #111827;  /* Gray-900  */
+  --input-text-disabled:   #9ca3af;  /* Gray-400  */
+  --input-text-placeholder:#9ca3af;  /* Gray-400  */
+  --input-text-error:      #ef4444;  /* Red-500   */
+
+  /* Transition */
+  --input-transition:      border-color 0.2s ease,
+                           box-shadow 0.2s ease,
+                           background-color 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Base / Default State
+   --------------------------------------------------------------------------
+   The resting state of the input when no interaction is occurring.
+   - Border: 1px solid gray
+   - Shadow: none
+   - Smooth transition on all interactive properties
+   -------------------------------------------------------------------------- */
+.form-input {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--input-text-default);
+  background-color: var(--input-bg-default);
+  border: 1px solid var(--input-border-default);
+  border-radius: 6px;
+  outline: none;
+  transition: var(--input-transition);
+  box-sizing: border-box;
+}
+
+.form-input::placeholder {
+  color: var(--input-text-placeholder);
+}
+
+/* --------------------------------------------------------------------------
+   Hover State
+   --------------------------------------------------------------------------
+   Triggered when the user's cursor enters the input area.
+   - Border: darkens from Gray-300 (#d1d5db) -> Gray-400 (#9ca3af)
+   - Shadow: none
+   - Transition: border-color 0.2s ease
+   -------------------------------------------------------------------------- */
+.form-input:hover:not(:disabled):not(.form-input--error) {
+  border-color: var(--input-border-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Focus State
+   --------------------------------------------------------------------------
+   Triggered when the input receives keyboard focus (click or tab).
+   - Border: changes to Blue-500 (#3b82f6)
+   - Shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) — blue ring
+   - Transition: border-color 0.2s ease, box-shadow 0.2s ease
+   -------------------------------------------------------------------------- */
+.form-input:focus:not(.form-input--error) {
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 3px var(--input-shadow-focus);
+}
+
+/* --------------------------------------------------------------------------
+   Disabled State
+   --------------------------------------------------------------------------
+   Applied when the input has the `disabled` attribute.
+   - Border: lightens to Gray-200 (#e5e7eb)
+   - Background: changes to Gray-50 (#f9fafb)
+   - Text: dims to Gray-400 (#9ca3af)
+   - Cursor: not-allowed
+   - Shadow: none
+   - Transition: background-color 0.2s ease
+   -------------------------------------------------------------------------- */
+.form-input:disabled {
+  border-color: var(--input-border-disabled);
+  background-color: var(--input-bg-disabled);
+  color: var(--input-text-disabled);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* --------------------------------------------------------------------------
+   Error State
+   --------------------------------------------------------------------------
+   Applied via the modifier class `.form-input--error`.
+   - Border: changes to Red-500 (#ef4444)
+   - Shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) — red ring (on focus)
+   - Transition: border-color 0.2s ease, box-shadow 0.2s ease
+   -------------------------------------------------------------------------- */
+.form-input--error {
+  border-color: var(--input-border-error);
+}
+
+.form-input--error:focus {
+  border-color: var(--input-border-error);
+  box-shadow: 0 0 0 3px var(--input-shadow-error);
+}
+
+/* Error message text beneath the input */
+.form-error-message {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--input-text-error);
+}
